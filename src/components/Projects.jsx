@@ -14,9 +14,9 @@ function Projects({ projectsList }) {
       technologies: ['React Router v6', 'React Hooks (useState)', 'Vanilla CSS', 'HTML5']
     },
     {
-      title: 'Task Tracker Dashboard',
-      description: 'An interactive productivity dashboard enabling users to create, filter, and track daily tasks with persistence and state updates.',
-      technologies: ['React', 'Context API', 'LocalStorage', 'Flexbox']
+      title: 'Weather Forecast App',
+      description: 'A responsive web application that fetches live weather forecasts, temperature trends, and atmospheric conditions by location.',
+      technologies: ['React', 'Fetch API', 'JavaScript', 'CSS Grid']
     }
   ];
 
