@@ -2,66 +2,51 @@ import React, { useState } from 'react';
 import './Contact.css';
 
 function Contact() {
-  // useState variable 1: Managing controlled form input state & live character counter
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-
+  // useState variable 1: Managing controlled form input state
+  const [message, setMessage] = useState('');
+  const [senderName, setSenderName] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  // useState variable 2: Toggling UI visibility (Help Tooltip / Info Box)
-  const [showTooltip, setShowTooltip] = useState(false);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-  };
+  // useState variable 2: Toggling visibility of help / information section
+  const [showInfo, setShowInfo] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.name && formData.message) {
+    if (message.trim()) {
       setSubmitted(true);
     }
-  };
-
-  const toggleTooltip = () => {
-    setShowTooltip((prev) => !prev);
   };
 
   return (
     <div className="contact-container" id="contact">
       <h2>Contact Me</h2>
-      <p className="contact-subtitle">Get in touch or leave a message!</p>
+      <p className="contact-subtitle">Get in touch or leave a message below!</p>
 
-      {/* Visibility Toggle Button (useState variable #2) */}
-      <div className="tooltip-section">
+      {/* Requirement 8: Second useState variable to toggle visibility of a help/info section */}
+      <div className="info-toggle-section">
         <button 
           type="button" 
-          className="btn-toggle-help" 
-          onClick={toggleTooltip}
+          className="btn-toggle-info" 
+          onClick={() => setShowInfo((prev) => !prev)}
         >
-          {showTooltip ? '🙈 Hide Form Tips' : '💡 Need help filling out?'}
+          {showInfo ? '🙈 Hide Guidance' : 'ℹ️ Need Info / Instructions?'}
         </button>
 
-        {showTooltip && (
-          <div className="help-box">
-            📌 <strong>Quick Tip:</strong> Enter your full name, email address, and a brief description of your inquiry or message. We value your feedback!
+        {showInfo && (
+          <div className="info-box">
+            💡 <strong>Help & Guidance:</strong> Type your name and message in the form below. As you type, your message will be rendered live in real time with an active character counter!
           </div>
         )}
       </div>
 
       {submitted ? (
         <div className="success-message">
-          🎉 Thank you, <strong>{formData.name}</strong>! Your message has been recorded.
+          🎉 Thank you{senderName ? `, ${senderName}` : ''}! Your message has been sent successfully.
           <button 
             className="btn-reset"
             onClick={() => {
-              setFormData({ name: '', email: '', message: '' });
+              setMessage('');
+              setSenderName('');
               setSubmitted(false);
             }}
           >
@@ -71,45 +56,39 @@ function Contact() {
       ) : (
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="name">Full Name *</label>
+            <label htmlFor="senderName">Your Name</label>
             <input
               type="text"
-              id="name"
-              name="name"
+              id="senderName"
               placeholder="e.g. Vidhin Sagpariya"
-              value={formData.name}
-              onChange={handleChange}
-              required
+              value={senderName}
+              onChange={(e) => setSenderName(e.target.value)}
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="e.g. vidhin@example.com"
-              value={formData.email}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="message">Message *</label>
+            <label htmlFor="messageInput">Message (Controlled Input) *</label>
             <textarea
-              id="message"
-              name="message"
-              rows="5"
-              placeholder="Type your message here..."
-              value={formData.message}
-              onChange={handleChange}
+              id="messageInput"
+              rows="4"
+              placeholder="Start typing your message..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               required
             ></textarea>
-            {/* Live Character Count Requirement */}
-            <div className="character-count">
-              Character Count: <span>{formData.message.length}</span> characters
+            
+            {/* Bonus: Live Character Counter */}
+            <div className="character-counter">
+              Character Count: <span>{message.length}</span> characters
             </div>
+          </div>
+
+          {/* Requirement 8: Display typed text in real time below input */}
+          <div className="live-preview-box">
+            <h4>💬 Live Real-Time Message Preview:</h4>
+            <p className="preview-text">
+              {message ? message : <em>(Your typed text will appear here in real time as you type...)</em>}
+            </p>
           </div>
 
           <button type="submit" className="btn-submit">

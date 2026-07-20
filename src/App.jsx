@@ -9,7 +9,7 @@ import Footer from './components/Footer';
 import './App.css';
 
 function App() {
-  // State Hook: Managing Dark / Light Theme Toggle State
+  // Bonus: Dark / Light Mode Toggle using useState
   const [darkMode, setDarkMode] = useState(false);
 
   const toggleTheme = () => {
@@ -24,7 +24,7 @@ function App() {
     }
   }, [darkMode]);
 
-  // Student details to pass as props
+  // Student props data
   const name = 'Vidhin Sagpariya';
   const themeColor = '#2980b9';
 
@@ -37,10 +37,22 @@ function App() {
     'Vite Build Tooling'
   ];
 
+  // Projects list with title, description, and technologies used (Requirement 7)
   const projects = [
     {
       title: 'Paper Trail',
-      description: 'A web platform designed to fetch research papers for everyone to make their work easy and search academic literature efficiently.'
+      description: 'A web platform designed to fetch research papers for everyone to make their work easy and search academic literature efficiently.',
+      technologies: ['React 19', 'JavaScript', 'REST APIs', 'Vite']
+    },
+    {
+      title: 'Student Portfolio SPA',
+      description: 'A reactive multi-page portfolio web application featuring client-side routing, theme toggling, and real-time form state management.',
+      technologies: ['React Router v6', 'React Hooks (useState)', 'Vanilla CSS', 'HTML5']
+    },
+    {
+      title: 'Task Tracker Dashboard',
+      description: 'An interactive productivity dashboard enabling users to create, filter, and track daily tasks with persistence and state updates.',
+      technologies: ['React', 'Context API', 'LocalStorage', 'Flexbox']
     }
   ];
 
@@ -61,7 +73,6 @@ function App() {
             path="/contact" 
             element={<Contact />} 
           />
-          {/* 404 Not Found Fallback Route */}
           <Route 
             path="*" 
             element={<NotFound />} 
