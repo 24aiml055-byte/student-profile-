@@ -1,3 +1,45 @@
+/* Design Tokens & Theme Setup */
+:root {
+  --bg-color: #f4f6f9;
+  --text-color: #333333;
+  --card-bg: #ffffff;
+  --heading-color: #2c3e50;
+  --text-muted: #7f8c8d;
+  --nav-bg: #2c3e50;
+  --nav-text: #ffffff;
+  --nav-link-color: #ecf0f1;
+  --primary-color: #3498db;
+  --primary-hover: #2980b9;
+  --border-color: #e0e0e0;
+  --input-bg: #f8fafc;
+  --label-color: #34495e;
+  --help-bg: #e8f4fc;
+  --help-text: #1c6ea4;
+  --success-bg: #e8f8f5;
+  --success-text: #117a65;
+}
+
+/* Dark Mode Theme Overrides */
+.dark-theme {
+  --bg-color: #12181f;
+  --text-color: #e2e8f0;
+  --card-bg: #1e293b;
+  --heading-color: #f8fafc;
+  --text-muted: #94a3b8;
+  --nav-bg: #0f172a;
+  --nav-text: #f8fafc;
+  --nav-link-color: #cbd5e1;
+  --primary-color: #38bdf8;
+  --primary-hover: #0284c7;
+  --border-color: #334155;
+  --input-bg: #0f172a;
+  --label-color: #cbd5e1;
+  --help-bg: #1e3a8a;
+  --help-text: #93c5fd;
+  --success-bg: #064e3b;
+  --success-text: #a7f3d0;
+}
+
 /* General CSS reset and body setup */
 * {
   margin: 0;
@@ -6,31 +48,37 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f6f9;
-  color: #333;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Base Page Layout */
 .app-container {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-  background-color: #ffffff;
+  background-color: var(--card-bg);
   padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+  flex: 1;
+  transition: background-color 0.3s ease;
 }
 
 /* Sections */
 section {
   padding: 20px 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 section:last-of-type {
@@ -39,7 +87,7 @@ section:last-of-type {
 
 h2 {
   font-size: 1.8rem;
-  color: #2c3e50;
+  color: var(--heading-color);
   margin-bottom: 15px;
 }
 
