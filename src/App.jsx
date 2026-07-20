@@ -37,7 +37,7 @@ function App() {
     'Vite Build Tooling'
   ];
 
-  // Projects list with title, description, and technologies used
+  // Projects list: Only Paper Trail and Student Portfolio SPA
   const projects = [
     {
       title: 'Paper Trail',
@@ -48,11 +48,6 @@ function App() {
       title: 'Student Portfolio SPA',
       description: 'A reactive multi-page portfolio web application featuring client-side routing, theme toggling, and real-time form state management.',
       technologies: ['React Router v6', 'React Hooks (useState)', 'Vanilla CSS', 'HTML5']
-    },
-    {
-      title: 'Weather Forecast App',
-      description: 'A responsive web application that fetches live weather forecasts, temperature trends, and atmospheric conditions by location.',
-      technologies: ['React', 'Fetch API', 'JavaScript', 'CSS Grid']
     }
   ];
 

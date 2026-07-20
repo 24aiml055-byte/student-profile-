@@ -12,20 +12,15 @@ function Projects({ projectsList }) {
       title: 'Student Portfolio SPA',
       description: 'A reactive multi-page portfolio web application featuring client-side routing, theme toggling, and real-time form state management.',
       technologies: ['React Router v6', 'React Hooks (useState)', 'Vanilla CSS', 'HTML5']
-    },
-    {
-      title: 'Weather Forecast App',
-      description: 'A responsive web application that fetches live weather forecasts, temperature trends, and atmospheric conditions by location.',
-      technologies: ['React', 'Fetch API', 'JavaScript', 'CSS Grid']
     }
   ];
 
-  const listToRender = (projectsList && projectsList.length >= 3) ? projectsList : defaultProjects;
+  const listToRender = (projectsList && projectsList.length > 0) ? projectsList : defaultProjects;
 
   return (
     <section id="projects" className="projects-container">
       <h2>My Projects</h2>
-      <p className="projects-subtitle">Here are some of the key projects I have built:</p>
+      <p className="projects-subtitle">Here are the key projects I have built:</p>
       
       <div className="projects-grid">
         {listToRender.map((project, index) => (
