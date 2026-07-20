@@ -1,22 +1,39 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import NavBar from './components/NavBar';
-import Header from './components/Header';
-import About from './components/About';
-import Skills from './components/Skills';
+import Home from './components/Home';
 import Projects from './components/Projects';
+import Contact from './components/Contact';
+import NotFound from './components/NotFound';
 import Footer from './components/Footer';
+import './App.css';
 
 function App() {
-  // Simple student details to pass as props
-  const name = 'Vidhin Sagpariya';
-  const themeColor = '#2980b9'; // Clean blue color passed to header as prop
+  // State Hook: Managing Dark / Light Theme Toggle State
+  const [darkMode, setDarkMode] = useState(false);
 
-  // A simple array of strings representing skills
+  const toggleTheme = () => {
+    setDarkMode((prevMode) => !prevMode);
+  };
+
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
+  }, [darkMode]);
+
+  // Student details to pass as props
+  const name = 'Vidhin Sagpariya';
+  const themeColor = '#2980b9';
+
   const skills = [
     'HTML5 & Semantic Markup',
     'CSS3 & Flexbox Layouts',
     'JavaScript Basics',
-    'React.js Library',
+    'React.js & React Router v6',
+    'State Management (useState)',
     'Vite Build Tooling'
   ];
 
@@ -28,15 +45,30 @@ function App() {
   ];
 
   return (
-    <div className="app-container">
-      <NavBar />
+    <div className={`app-container ${darkMode ? 'dark-theme' : ''}`}>
+      <NavBar darkMode={darkMode} toggleTheme={toggleTheme} />
       <main>
-        <Header name={name} themeColor={themeColor} />
-        <About />
-        <Skills skillList={skills} />
-        <Projects projectsList={projects} />
-        <Footer />
+        <Routes>
+          <Route 
+            path="/" 
+            element={<Home name={name} themeColor={themeColor} skills={skills} />} 
+          />
+          <Route 
+            path="/projects" 
+            element={<Projects projectsList={projects} />} 
+          />
+          <Route 
+            path="/contact" 
+            element={<Contact />} 
+          />
+          {/* 404 Not Found Fallback Route */}
+          <Route 
+            path="*" 
+            element={<NotFound />} 
+          />
+        </Routes>
       </main>
+      <Footer />
     </div>
   );
 }
