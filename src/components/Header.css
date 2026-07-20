@@ -1,0 +1,17 @@
+.header-banner {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #ecf0f1;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.header-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+}
