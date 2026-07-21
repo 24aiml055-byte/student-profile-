@@ -1,5 +1,6 @@
 import React from 'react';
 import avatarImg from '../assets/cowboy-avatar.jpg';
+import heroBgVideo from '../assets/hero-bg.mp4';
 import './Header.css';
 
 function Header({ name, themeColor }) {
@@ -7,6 +8,21 @@ function Header({ name, themeColor }) {
 
   return (
     <header className="header-banner" id="home">
+      {/* Live Animated Background Video */}
+      <video
+        className="hero-video-bg"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source src={heroBgVideo} type="video/mp4" />
+      </video>
+
+      {/* Dark Overlay for Text Legibility */}
+      <div className="hero-video-overlay"></div>
+
+      {/* Hero Content */}
       <div className="header-hero flex-header">
         <div className="avatar-wrapper">
           <div className="avatar-ring"></div>
