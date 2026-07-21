@@ -1,25 +1,37 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import avatarImg from '../assets/cowboy-avatar.jpg';
 import heroBgVideo from '../assets/hero-bg.mp4';
 import './Header.css';
 
 function Header({ name, themeColor }) {
   const displayName = name || 'Vidhin Sagpariya';
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().catch((err) => {
+        console.warn('Video autoplay prevented:', err);
+      });
+    }
+  }, []);
 
   return (
     <header className="header-banner" id="home">
       {/* Live Animated Background Video */}
       <video
+        ref={videoRef}
         className="hero-video-bg"
         autoPlay
         loop
         muted
         playsInline
+        src={heroBgVideo}
       >
         <source src={heroBgVideo} type="video/mp4" />
       </video>
 
-      {/* Dark Overlay for Text Legibility */}
+      {/* Subtle Dark Overlay for High Visibility and Contrast */}
       <div className="hero-video-overlay"></div>
 
       {/* Hero Content */}
