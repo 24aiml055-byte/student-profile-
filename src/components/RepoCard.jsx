@@ -24,9 +24,10 @@ function RepoCard({ repo }) {
 
   return (
     <div className="project-card repo-card">
+      <div className="repo-top-bar"></div>
       <div className="repo-header">
         <h3 className="project-title repo-name" title={name}>
-          {name}
+          <span className="repo-icon">📁</span> {name}
         </h3>
         <span className="repo-stars" title="Star count">
           ⭐ {stargazers_count ?? 0}
@@ -34,13 +35,22 @@ function RepoCard({ repo }) {
       </div>
 
       <p className="project-desc repo-desc">
-        {description ? description : <em>No description available.</em>}
+        {description || 'No description available for this repository.'}
       </p>
 
       <div className="repo-meta">
-        {language && <span className="tech-tag repo-lang">{language}</span>}
-        {forks_count > 0 && <span className="repo-forks">🍴 {forks_count}</span>}
-        {formattedDate && <span className="repo-date">Updated: {formattedDate}</span>}
+        {language && (
+          <span className="tech-tag repo-lang">
+            <span className="lang-dot"></span>
+            {language}
+          </span>
+        )}
+        {forks_count > 0 && (
+          <span className="repo-forks">🍴 {forks_count}</span>
+        )}
+        {formattedDate && (
+          <span className="repo-date">📅 {formattedDate}</span>
+        )}
       </div>
 
       <div className="repo-footer">
@@ -50,7 +60,8 @@ function RepoCard({ repo }) {
           rel="noopener noreferrer"
           className="repo-link-btn"
         >
-          View on GitHub &rarr;
+          <span>View Repository</span>
+          <span className="arrow-icon">↗</span>
         </a>
       </div>
     </div>

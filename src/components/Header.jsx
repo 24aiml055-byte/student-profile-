@@ -1,16 +1,39 @@
 import React from 'react';
+import avatarImg from '../assets/cowboy-avatar.jpg';
 import './Header.css';
 
 function Header({ name, themeColor }) {
-  // Use the themeColor passed via props, or fallback to a standard color
-  const titleStyle = {
-    color: themeColor || '#3498db'
-  };
+  const displayName = name || 'Vidhin Sagpariya';
 
   return (
     <header className="header-banner" id="home">
-      <h1 style={titleStyle}>Welcome to {name}'s Student Profile</h1>
-      <p className="subtitle">B.Tech Student | Learning Advanced Web Development</p>
+      <div className="header-hero flex-header">
+        <div className="avatar-wrapper">
+          <div className="avatar-ring"></div>
+          <div className="avatar-box">
+            <img src={avatarImg} alt={displayName} className="avatar-img" />
+          </div>
+        </div>
+
+        <div className="header-intro">
+          <div className="status-badge">
+            <span className="status-dot"></span>
+            <span>Available for opportunities</span>
+          </div>
+          <h1 className="header-title">
+            Hi, I'm <span className="gradient-text">{displayName}</span> 👋
+          </h1>
+          <p className="subtitle">
+            B.Tech Student &amp; Passionate Web Developer crafting reactive web applications.
+          </p>
+          
+          <div className="header-pills">
+            <span className="header-pill">🎓 CHARUSAT University</span>
+            <span className="header-pill">💻 React &amp; Modern JS</span>
+            <span className="header-pill">🚀 Web Development</span>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

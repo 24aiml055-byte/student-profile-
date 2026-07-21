@@ -1,18 +1,48 @@
 .about-container p {
   font-size: 1.05rem;
-  color: #555;
-  margin-bottom: 15px;
+  color: var(--text-color);
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
 .education-box {
-  background-color: #f9f9f9;
-  padding: 15px;
-  border-left: 4px solid #3498db;
-  margin-top: 15px;
+  background: var(--chip-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.education-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-color);
+  box-shadow: var(--card-shadow);
 }
 
 .education-box h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  color: var(--heading-color);
   margin-bottom: 8px;
-  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.education-box h3::before {
+  content: "🎓";
+  font-size: 1.1rem;
+}
+
+.education-box p {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.education-box p strong {
+  color: var(--heading-color);
+  font-size: 1rem;
 }

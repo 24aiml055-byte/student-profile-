@@ -1,23 +1,29 @@
 .footer-box {
+  margin-top: 24px;
+  padding: 20px 16px;
   text-align: center;
-  padding: 20px;
-  background-color: #2c3e50;
-  color: white;
-  border-radius: 4px;
-  margin-top: 20px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
 }
 
 .footer-box a {
-  color: #3498db;
+  color: var(--primary-color);
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .footer-box a:hover {
+  color: var(--primary-hover);
   text-decoration: underline;
 }
 
 .copyright-text {
-  margin-top: 10px;
   font-size: 0.85rem;
-  color: #bdc3c7;
+  opacity: 0.8;
 }

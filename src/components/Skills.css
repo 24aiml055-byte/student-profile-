@@ -1,16 +1,38 @@
 .skills-list {
-  list-style-type: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 0;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
 }
 
 .skill-item {
-  background-color: #3498db;
-  color: white;
-  padding: 8px 15px;
-  border-radius: 20px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid var(--border-color);
   font-size: 0.95rem;
-  font-weight: bold;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  cursor: default;
+}
+
+.skill-item::before {
+  content: "⚡";
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.skill-item:hover {
+  background: var(--card-bg);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px -6px var(--accent-glow);
 }

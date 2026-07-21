@@ -6,7 +6,10 @@ function NavBar({ darkMode, toggleTheme }) {
   return (
     <nav className="navbar">
       <div className="nav-logo">
-        <NavLink to="/">My Profile</NavLink>
+        <NavLink to="/">
+          <span className="logo-badge">VS</span>
+          <span className="logo-text">Portfolio</span>
+        </NavLink>
       </div>
       <ul className="nav-links">
         <li>
@@ -25,8 +28,14 @@ function NavBar({ darkMode, toggleTheme }) {
           </NavLink>
         </li>
       </ul>
-      <button className="theme-toggle-btn" onClick={toggleTheme} title="Toggle Dark/Light Mode">
-        {darkMode ? '☀️ Light' : '🌙 Dark'}
+      <button 
+        className="theme-toggle-btn" 
+        onClick={toggleTheme} 
+        aria-label="Toggle theme"
+        title="Toggle Dark/Light Mode"
+      >
+        <span className="theme-icon">{darkMode ? '☀️' : '🌙'}</span>
+        <span className="theme-text">{darkMode ? 'Light' : 'Dark'}</span>
       </button>
     </nav>
   );
